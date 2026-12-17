@@ -745,6 +745,51 @@ public partial class MainWindow : Window
         tab.Editor.Focus();
     }
 
+    // ---------------------------------------------------------------- Windows
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern bool ShowWindow(IntPtr window, int command);
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern bool SetForegroundWindow(IntPtr window);
+
+    /// <summary>Notepad-- was started again while this one was running: its files are opened here and the window comes to the front.</summary>
+    public void OpenFromAnotherStart(string[] files)
+    {
+        foreach (string file in files) Open(file);
+        IntPtr handle = new System.Windows.Interop.WindowInteropHelper(this).Handle;
+        if (WindowState == WindowState.Minimized) ShowWindow(handle, 9 /* SW_RESTORE: back to the size it had, maximized included */);
+        Activate();
+        SetForegroundWindow(handle);
+    }
+
+    private void OnIntegrationMenu(object sender, RoutedEventArgs e)
+    {
+        bool registered = WindowsIntegration.IsRegistered;
+        RegisterMenu.IsChecked = registered;
+        UnregisterMenu.IsEnabled = registered;
+    }
+
+    private void OnRegister(object sender, RoutedEventArgs e) => Integrate(WindowsIntegration.Register,
+        "Notepad-- is now in \"Open with\" for the file types it knows, and \"Edit with Notepad--\" is in the right-click menu of every file.\n\n" +
+        "To open a type with Notepad-- by default: right click on a file, Open with, Choose another app, Notepad--, Always.\n\n" +
+        "Windows has been given the place where the program is now: repeat this command if you move it.");
+
+    private void OnUnregister(object sender, RoutedEventArgs e) => Integrate(WindowsIntegration.Unregister, "Notepad-- has been removed from \"Open with\" and from the right-click menu.");
+
+    private void Integrate(Action action, string done)
+    {
+        try
+        {
+            action();
+            MessageBox.Show(this, done, "Notepad--", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        catch (Exception error) when (error is UnauthorizedAccessException or System.Security.SecurityException or IOException or InvalidOperationException)
+        {
+            MessageBox.Show(this, "Windows did not accept the change.\n\n" + error.Message, "Notepad--", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+    }
+
     // ---------------------------------------------------------------- self test
 
     /// <summary>Saves a picture of the window and the list of the languages; 0 when everything worked.</summary>

@@ -81,6 +81,11 @@
                 <MenuItem Header="_Compact JSON" Click="OnCompactJson"/>
                 <Separator/>
                 <MenuItem Header="Format _XML" Click="OnFormatXml"/>
+                <Separator/>
+                <MenuItem Header="_Windows integration" SubmenuOpened="OnIntegrationMenu">
+                    <MenuItem x:Name="RegisterMenu" Header="_Add to &quot;Open with&quot; and to the right-click menu" Click="OnRegister"/>
+                    <MenuItem x:Name="UnregisterMenu" Header="_Remove from Windows" Click="OnUnregister"/>
+                </MenuItem>
             </MenuItem>
         </Menu>
         <ToolBarTray DockPanel.Dock="Top">

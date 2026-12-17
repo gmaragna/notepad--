@@ -14,6 +14,8 @@ Editor di testo per Windows (WPF, .NET 10) nello stile di Notepad++, con i lingu
 - **Fine riga**: la barra di stato mostra Windows (CR LF), Unix (LF) o Mac (CR); Edit → "Line endings" converte il documento.
 - **Vista**: a capo automatico, numeri di riga, spazi e tabulazioni visibili, fine riga visibile, zoom con `Ctrl` + rotellina o `Ctrl++` / `Ctrl+-` / `Ctrl+0`. Le scelte sono ricordate.
 - **Altro**: duplica riga (`Ctrl+D`), MAIUSCOLE / minuscole (`Ctrl+Maiusc+U` / `Ctrl+U`), selezione rettangolare con `Alt` + trascinamento, file trascinati sulla finestra, file recenti.
+- **Una sola finestra**: se Notepad-- è già aperto, avviarlo di nuovo (dal menu Start, con un doppio clic su un file, da riga di comando) apre i file nella finestra esistente e la porta in primo piano. Con `--new` si apre invece una finestra separata, che non riapre e non modifica l'elenco dei file della sessione.
+- **Integrazione con Windows**: Tools → "Windows integration" → "Add to "Open with" and to the right-click menu" aggiunge Notepad-- a "Apri con" per i tipi di file che conosce (`.txt`, `.log`, `.sql`, `.json`, `.cs`, `.java`, `.xml`, `.yml`, `.ini`, `.bat`...) e la voce "Edit with Notepad--" al clic destro di ogni file (in Windows 11 sotto "Mostra altre opzioni"). Vale per il solo utente corrente e non servono diritti di amministratore; "Remove from Windows" toglie tutto. Windows non permette a un programma di rendersi predefinito da solo: per aprire sempre un tipo con Notepad-- si sceglie "Apri con" → "Scegli un'altra app" → Notepad-- → "Sempre". La registrazione punta alla cartella in cui si trova il programma: va ripetuta se lo si sposta. Da riga di comando: `Notepad--.exe --register` e `--unregister`.
 - **Barra di stato**: linguaggio, lunghezza e righe, riga / colonna / caratteri selezionati, fine riga, codifica.
 - **Interfaccia in inglese**, come [SorayaMS](https://github.com/gmaragna/SorayaMS), da cui riprende l'impianto.
 
@@ -29,6 +31,12 @@ Per aprire dei file all'avvio:
 
 ```powershell
 dotnet run --project src/Notepad-- -- query.sql dati.json
+```
+
+Per avere il programma in una cartella stabile, da registrare in Windows:
+
+```powershell
+dotnet publish src/Notepad-- -c Release -o C:\Programmi\Notepad--
 ```
 
 ## Scorciatoie
