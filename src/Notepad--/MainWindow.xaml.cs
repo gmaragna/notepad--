@@ -45,6 +45,7 @@ public partial class MainWindow : Window
 
     private readonly Settings _settings = Settings.Load();
     private readonly bool _saveSettings;
+    private readonly bool _selfTest;
     private readonly List<EditorTab> _tabs = [];
     private readonly DispatcherTimer _foldTimer = new() { Interval = TimeSpan.FromMilliseconds(600) };
     private EditorTab? _current; // the last document used: menus, toolbar and shortcuts work on it, also when its window is floating
@@ -52,9 +53,10 @@ public partial class MainWindow : Window
     private int _untitled;
     private bool _closing;
 
-    public MainWindow(bool saveSettings = true)
+    public MainWindow(bool saveSettings = true, bool selfTest = false)
     {
         _saveSettings = saveSettings;
+        _selfTest = selfTest;
         InitializeComponent();
         Docking.Theme = new AvalonDock.Themes.Vs2013LightTheme();
         Docking.ActiveContentChanged += (_, _) =>
@@ -314,7 +316,7 @@ public partial class MainWindow : Window
     private void OnWindowClosing(object? sender, CancelEventArgs e)
     {
         foreach (var tab in _tabs.ToList())
-            if (_saveSettings && !ConfirmClose(tab)) // the self test closes without asking
+            if (!_selfTest && !ConfirmClose(tab)) // the self test closes without asking
             {
                 e.Cancel = true;
                 return;

@@ -44,7 +44,7 @@ public partial class App : Application
             }
         }
 
-        var window = new MainWindow(saveSettings: selfTest == null && !ownWindow); // only the main window remembers the session
+        var window = new MainWindow(saveSettings: selfTest == null && !ownWindow, selfTest: selfTest != null); // only the main window remembers the session
         window.Show();
         window.Start(files, restoreSession: selfTest == null && !ownWindow);
         if (first) SingleInstance.Listen(window.OpenFromAnotherStart);
