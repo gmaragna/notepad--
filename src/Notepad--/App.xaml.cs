@@ -13,6 +13,7 @@ public partial class App : Application
     {
         base.OnStartup(e);
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance); // the ANSI code page of Windows
+        ExtraLanguages.Register();
 
         string? selfTest = null;
         var files = new List<string>();

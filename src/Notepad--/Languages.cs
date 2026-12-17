@@ -26,13 +26,14 @@ internal static class Languages
     private static readonly Dictionary<string, string> DefaultExtension = new()
     {
         ["TSQL"] = ".sql", ["Json"] = ".json", ["C#"] = ".cs", ["Java"] = ".java", ["JavaScript"] = ".js", ["XML"] = ".xml",
-        ["HTML"] = ".html", ["CSS"] = ".css", ["Python"] = ".py", ["PowerShell"] = ".ps1", ["MarkDown"] = ".md", ["C++"] = ".cpp"
+        ["HTML"] = ".html", ["CSS"] = ".css", ["Python"] = ".py", ["PowerShell"] = ".ps1", ["MarkDown"] = ".md", ["C++"] = ".cpp", ["YAML"] = ".yml", ["INI"] = ".ini", ["Batch"] = ".bat"
     };
 
     public const string Filter =
         "All files (*.*)|*.*|Text (*.txt)|*.txt|SQL (*.sql)|*.sql|JSON (*.json)|*.json|C# (*.cs)|*.cs|Java (*.java)|*.java|" +
         "JavaScript / TypeScript (*.js;*.ts)|*.js;*.ts|XML (*.xml)|*.xml|HTML (*.html;*.htm)|*.html;*.htm|CSS (*.css)|*.css|" +
-        "Python (*.py)|*.py|PowerShell (*.ps1)|*.ps1|Markdown (*.md)|*.md|C / C++ (*.c;*.cpp;*.h)|*.c;*.cpp;*.h";
+        "Python (*.py)|*.py|PowerShell (*.ps1)|*.ps1|Markdown (*.md)|*.md|C / C++ (*.c;*.cpp;*.h)|*.c;*.cpp;*.h|" +
+        "YAML (*.yml;*.yaml)|*.yml;*.yaml|INI (*.ini)|*.ini|Batch (*.bat;*.cmd)|*.bat;*.cmd";
 
     public static IEnumerable<IHighlightingDefinition> All =>
         HighlightingManager.Instance.HighlightingDefinitions
@@ -60,7 +61,9 @@ internal static class Languages
     {
         "C#" or "Java" or "JavaScript" or "C++" or "PHP" => "//",
         "TSQL" => "--",
-        "Python" or "PowerShell" or "Boo" => "#",
+        "Python" or "PowerShell" or "Boo" or "YAML" => "#",
+        "INI" => ";",
+        "Batch" => "REM",
         "VB" => "'",
         "TeX" => "%",
         _ => null
